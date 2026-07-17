@@ -2,37 +2,41 @@ package Test;
 
 import org.testng.annotations.Test;
 
-import Base.BaseTest;
-import Page.FlightResultPage;
-import Page.FlightSearchPage;
-import Page.HomePage;
-import models.FlightBookingData;
-import utilities.ExcelUtil;
+import Base.BaseClass;
+import modeles.FlightBookingData;
+import page.FlightResultPage;
+import page.HomePage;
+import page.TravellerDetailsPage;
+import utilities.DataProviderUtil;
 
-public class FlightSearchTest extends BaseTest {
+public class FlightSearchTest extends BaseClass {
 
-    
-    @Test
-    public void verifyFlightSearch(){
+    @Test(
+        dataProvider = "flightData",
+        dataProviderClass = DataProviderUtil.class
+    )
+    public void verifyFlightSearch(FlightBookingData data) {
 
-        ExcelUtil.openExcel("FlightBookingData");
+        System.out.println("Executing Test Data : " + data);
 
-        FlightBookingData data =
-                ExcelUtil.getFlightBookingData("TC001");
-
+        // Home Page
         HomePage homePage = new HomePage(driver);
 
-        FlightSearchPage searchPage =
-                homePage.clickFlights();
+        // Search Flight
+        FlightResultPage flightResultPage = homePage.searchFlight(data);
 
-        searchPage.searchFlight(data);
+        // Book OMAN AIR Flight
+        flightResultPage.bookNow();
+        
+        
+ 
 
-    
+        System.out.println("Flight Search and Booking Completed Successfully");
+        
+        
+        TravellerDetailsPage travellerDetailsPage = new TravellerDetailsPage(driver);
 
-        // Validation
-        System.out.println("Flight Search Completed Successfully");
-
-        // Close Excel
-        ExcelUtil.closeExcel();
+        travellerDetailsPage.enterDestinationPhone(data.getDestinationPhoneNumber());
+        travellerDetailsPage.enterLpo(data.getLpo());
     }
 }

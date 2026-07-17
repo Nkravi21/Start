@@ -11,6 +11,7 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
 import Driver.Driverfactory;
+import driver.DriverFactory;
 
 public final class ScreenshotUtils {
 
@@ -27,7 +28,7 @@ public final class ScreenshotUtils {
                 + testName + "_"
                 + time + ".png";
 
-        File source = ((TakesScreenshot) Driverfactory.getDriver())
+        File source = ((TakesScreenshot) DriverFactory.getDriver())
                 .getScreenshotAs(OutputType.FILE);
 
         File destination = new File(path);

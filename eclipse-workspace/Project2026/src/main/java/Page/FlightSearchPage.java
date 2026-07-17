@@ -1,135 +1,110 @@
-package Page;
+package page;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
 import Base.BasePage;
-import actions.ElementActions;
-
-import components.CalendarComponent;
-import components.CitySearchComponent;
-import components.TravellerComponent;
-import models.FlightBookingData;
+import component.CalendarComponent;
+import component.CityComponent;
+import component.ClassComponent;
+import component.SupplierComponent;
+import component.TravellerComponent;
+import modeles.FlightBookingData;
+import utilities.WebDriverUtility;
 
 public class FlightSearchPage extends BasePage {
 
-    private final ElementActions elementActions;
+    private WebDriverUtility webDriverUtility;
 
-    private final CitySearchComponent citySearchComponent;
-    private final CalendarComponent calendarComponent;
-    private final TravellerComponent travellerComponent;
+    // Components
+    private CityComponent cityComponent;
+    private CalendarComponent calendarComponent;
+    private TravellerComponent travellerComponent;
+    private ClassComponent classComponent;
+    private SupplierComponent supplierComponent;
+
 
     public FlightSearchPage(WebDriver driver) {
         super(driver);
 
-        elementActions = new ElementActions(driver);
-        System.out.println("Current URL : " + driver.getCurrentUrl());
-        System.out.println("Current Title : " + driver.getTitle());
+        
+    
+        webDriverUtility = new WebDriverUtility(driver);
 
-        citySearchComponent = new CitySearchComponent(driver);
+        cityComponent = new CityComponent(driver);
         calendarComponent = new CalendarComponent(driver);
         travellerComponent = new TravellerComponent(driver);
+        classComponent = new ClassComponent(driver);
+        supplierComponent = new SupplierComponent(driver);
     }
 
-    // ===========================
-    // Locators
-    // ===========================
 
-    private final By oneWay = By.xpath("//li[text()='One Way']");
+    //=========================================================
+    // WebElements
+    //=========================================================
 
-    private final By roundTrip = By.xpath("//li[text()='Round Trip']");
+    @FindBy(id = "btnSearch")
+    private WebElement searchFlightButton;
 
-    private final By multiCity = By.xpath("//li[text()='Multi City']");
 
-    private final By searchButton =
-            By.xpath("//a[normalize-space()='Search']");
 
-    // ===========================
-    // Trip Type
-    // ===========================
+    //=========================================================
+    // Business Method
+    //=========================================================
 
-    public void selectTripType(String tripType) {
-
-        switch (tripType.trim().toLowerCase()) {
-
-        case "one way":
-            elementActions.click(oneWay);
-            break;
-
-        case "round trip":
-            elementActions.click(roundTrip);
-            break;
-
-        case "multi city":
-            elementActions.click(multiCity);
-            break;
-
-        default:
-            throw new IllegalArgumentException(
-                    "Invalid Trip Type : " + tripType);
-        }
-
-    }
-
-    // ===========================
-    // Get Components
-    // ===========================
-
-    public CitySearchComponent getCitySearchComponent() {
-        return citySearchComponent;
-    }
-
-    public CalendarComponent getCalendarComponent() {
-        return calendarComponent;
-    }
-
-    public TravellerComponent getTravellerComponent() {
-        return travellerComponent;
-    }
-
-    // ===========================
-    // Search Flight
-    // ===========================
-
-    public FlightResultPage clickSearch() {
-
-        elementActions.click(searchButton);
-
-        return new FlightResultPage(driver);
-
-    }
-    
     public FlightResultPage searchFlight(FlightBookingData data) {
 
-        // Select Trip Type
-        selectTripType(data.getTripType());
 
-        // Select Cities
-        citySearchComponent.selectCities(
+        // Select From and To City
+        cityComponent.selectCity(
                 data.getFromCity(),
-                data.getToCity());
+                data.getToCity()
+        );
+
 
         // Select Departure Date
         calendarComponent.selectDepartureDate(
-                data.getDepartureDate());
+                data.getDepartureDate()
+        );
 
-        // Select Return Date only for Round Trip
-        if (data.getTripType().equalsIgnoreCase("Round Trip")) {
+
+        // Select Return Date
+        if (data.getReturnDate() != null
+                && !data.getReturnDate().trim().isEmpty()) {
 
             calendarComponent.selectReturnDate(
-                    data.getReturnDate());
+                    data.getReturnDate()
+            );
         }
 
-        // Select Travellers
+
+        // Select Traveller Details
         travellerComponent.selectTravellers(
                 data.getAdults(),
                 data.getChildren(),
-                data.getInfants(),
-                data.getCabinClass());
+                data.getInfants()
+        );
 
-        // Click Search
-        return clickSearch();
-    
 
-}
+        // Select Class
+        classComponent.selectClass(
+                data.getTravelClass()
+        );
+
+
+        // Select Supplier
+        supplierComponent.selectSupplier(
+                data.getSupplier()
+        );
+
+
+        // Click Search Button
+        webDriverUtility.click(searchFlightButton);
+
+
+        return new FlightResultPage(driver);
+    }
+
 }

@@ -1,92 +1,176 @@
-package Page;
-import Page.FlightSearchPage;
-import org.openqa.selenium.By;
+package page;
+
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
 import Base.BasePage;
-import actions.ElementActions;
+import modeles.FlightBookingData;
+import utilities.WebDriverUtility;
 
 public class HomePage extends BasePage {
 
-    private final ElementActions elementActions;
+    private WebDriverUtility webDriverUtility;
 
     public HomePage(WebDriver driver) {
         super(driver);
-        elementActions = new ElementActions(driver);
+        
+        webDriverUtility = new WebDriverUtility(driver);
     }
 
-    // ============================
-    // Locators
-    // ============================
+    //=================================================
+    // Page Objects
+    //=================================================
 
-    private final By flightsTab = By.xpath("//li[@data-cy='menu_Flights']");
+    // Traveller Name
+    @FindBy(xpath = "//input[@placeholder='Search by Traveller Name, Corporate Name, Employee ID, Phone, Email']")
+    private WebElement TravellerNametxtbox;
 
-    private final By fromCity = By.xpath("//label[@for='fromCity']");
+    // Trip Type
+    @FindBy(xpath = "//input[@id='optradio1' and @value='BTC']")
+    private WebElement btnOneWay;
 
-    private final By toCity = By.xpath("//label[@for='toCity']");
+    @FindBy(xpath = "//span[@id='lblRoundTrip']")
+    private WebElement btnReturn;
+    
+    @FindBy(xpath = "//span[@id='lblDirectBooking']")
+    private WebElement btnDirectbooking;
+    
+    //policy
+    @FindBy(xpath="//select[@id='ddlpolicy']")
+    private WebElement policyDropdown;
 
-    private final By departureDate = By.xpath("//label[@for='departure']");
+    // Travel Type
+    @FindBy(xpath = "//input[@id='optradio' and @value='BTC']")
+    private WebElement rdbBusiness;
 
-    private final By travellers = By.xpath("//label[@for='travellers']");
+    @FindBy(xpath = "//input[@id='optradio' and @value='PTC']")
+    private WebElement rdbPersonal;
 
-    private final By searchButton = By.xpath("//a[normalize-space()='Search']");
+    // Passenger Type
+    @FindBy(xpath = "//input[@id='optradio1' and @value='BTC']")
+    private WebElement rdoIndividual;
 
-    // ============================
-    // Getter Methods
-    // ============================
+    @FindBy(xpath = "//input[@id='optradio1' and @value='FTC']")
+    private WebElement rdoDependent;
+    
+    @FindBy(xpath = "//input[@id='optradio1' and @value='MTP']")
+    private WebElement rdoMultipassenger;
 
-    public By getFlightsTab() {
-        return flightsTab;
+    
+    
+
+    
+
+    //=================================================
+    // Business Methods
+    //=================================================
+
+    public void enterTravellerName(String travellerName) {
+
+        webDriverUtility.switchToHomeFrame();
+
+        webDriverUtility.waitForVisibility(TravellerNametxtbox);
+
+        TravellerNametxtbox.clear();
+        TravellerNametxtbox.sendKeys(travellerName);
     }
 
-    public By getFromCity() {
-        return fromCity;
+    private void selectTripType(String tripType) {
+
+       // webDriverUtility.switchToHomeFrame();
+
+        switch (tripType.toLowerCase()) {
+
+        case "oneway":
+            btnOneWay.click();
+            break;
+
+        case "return":
+            btnReturn.click();
+            break;
+
+        default:
+            throw new IllegalArgumentException("Invalid Trip Type : " + tripType);
+        }
     }
 
-    public By getToCity() {
-        return toCity;
+    
+    /**
+     * Select Policy
+     */
+    public void selectPolicy(String policy) {
+
+        //webDriverUtility.switchToHomeFrame();
+
+        webDriverUtility.selectByVisibleText(policyDropdown, policy);
+    }
+    
+    private void selectTravelType(String travelType) {
+
+       //switchToHomeFrame();
+
+        switch (travelType.toLowerCase()) {
+
+        case "business":
+        	rdbBusiness.click();
+            break;
+
+      
+
+        default:
+            throw new IllegalArgumentException("Invalid Travel Type : " + travelType);
+        }
     }
 
-    public By getDepartureDate() {
-        return departureDate;
+    private void selectPassengerType(String passengerType) {
+
+       // webDriverUtility.switchToHomeFrame();
+
+        switch (passengerType.toLowerCase()) {
+
+        case "individual":
+            rdoIndividual.click();
+            break;
+
+        case "dependent":
+            rdoDependent.click();
+            break;
+        case "Multipassenger":
+        	rdoMultipassenger.click();
+
+        default:
+            throw new IllegalArgumentException("Invalid Passenger Type : " + passengerType);
+        }
     }
 
-    public By getTravellers() {
-        return travellers;
+    
+
+   
+
+    //=================================================
+    // Complete Business Flow
+    //=================================================
+
+    public FlightResultPage searchFlight(FlightBookingData data) {
+
+        selectTripType(data.getTripType());
+
+        enterTravellerName(data.getTravellerName());
+
+        selectPolicy(data.getPolicy());
+
+        selectTravelType(data.getTravelClass());
+
+        selectPassengerType(data.getPassengerType());
+
+        FlightSearchPage flightSearchPage = new FlightSearchPage(driver);
+
+        return flightSearchPage.searchFlight(data);
     }
+        
 
-    public By getSearchButton() {
-        return searchButton;
-    }
-
-    // ============================
-    // Action Methods
-    // ============================
-
-    public FlightSearchPage clickFlights() {
-
-        elementActions.click(flightsTab);
-
-        return new FlightSearchPage(driver);
-    }
-
-    public void clickFromCity() {
-        elementActions.click(fromCity);
-    }
-
-    public void clickToCity() {
-        elementActions.click(toCity);
-    }
-
-    public void clickDepartureDate() {
-        elementActions.click(departureDate);
-    }
-
-    public void clickTravellers() {
-        elementActions.click(travellers);
-    }
-
-    public void clickSearch() {
-        elementActions.click(searchButton);
-    }
+       
+    
 }

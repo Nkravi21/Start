@@ -1,17 +1,18 @@
 package utilities;
 
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
-import constants.FrameworkConstants;
+import bsh.org.objectweb.asm.Constants;
 
 public class ConfigReader {
 	
 	private static final Properties properties=new Properties();
 	static {
         try (FileInputStream fis =
-                     new FileInputStream(FrameworkConstants.CONFIG_FILE_PATH)) {
+                     new FileInputStream(Ipathconstant.propertyfile_path)) {
 
             properties.load(fis);
 
