@@ -10,7 +10,6 @@ import java.util.Date;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
-import Driver.Driverfactory;
 import driver.DriverFactory;
 
 public final class ScreenshotUtils {

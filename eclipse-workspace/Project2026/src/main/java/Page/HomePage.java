@@ -13,8 +13,9 @@ public class HomePage extends BasePage {
 
     private WebDriverUtility webDriverUtility;
 
-    public HomePage(WebDriver driver) {
+    public HomePage(WebDriver driver)  {
         super(driver);
+        
         
         webDriverUtility = new WebDriverUtility(driver);
     }
@@ -26,9 +27,12 @@ public class HomePage extends BasePage {
     // Traveller Name
     @FindBy(xpath = "//input[@placeholder='Search by Traveller Name, Corporate Name, Employee ID, Phone, Email']")
     private WebElement TravellerNametxtbox;
+    
+    @FindBy(xpath="//tr[@id='54136']/td[text()='Mohit QL']")
+    private WebElement Travelsuggestion;
 
     // Trip Type
-    @FindBy(xpath = "//input[@id='optradio1' and @value='BTC']")
+    @FindBy(xpath = "//input[@id='optradio1']")
     private WebElement btnOneWay;
 
     @FindBy(xpath = "//span[@id='lblRoundTrip']")
@@ -40,6 +44,10 @@ public class HomePage extends BasePage {
     //policy
     @FindBy(xpath="//select[@id='ddlpolicy']")
     private WebElement policyDropdown;
+//    
+//    @FindBy(xpath="//option[text()='AIR - AIR Policy']")
+//    private WebElement policytext;
+   
 
     // Travel Type
     @FindBy(xpath = "//input[@id='optradio' and @value='BTC']")
@@ -71,31 +79,27 @@ public class HomePage extends BasePage {
 
         webDriverUtility.switchToHomeFrame();
 
-        webDriverUtility.waitForVisibility(TravellerNametxtbox);
-
-        TravellerNametxtbox.clear();
+        webDriverUtility.waitForClickable(TravellerNametxtbox);
+        
+   
         TravellerNametxtbox.sendKeys(travellerName);
+        Travelsuggestion.click();
     }
 
     private void selectTripType(String tripType) {
 
-       // webDriverUtility.switchToHomeFrame();
+        // webDriverUtility.switchToHomeFrame();
 
-        switch (tripType.toLowerCase()) {
-
-        case "oneway":
+        if ("OneWay".equalsIgnoreCase(tripType)) {
             btnOneWay.click();
-            break;
 
-        case "return":
+        } else if ("Return".equalsIgnoreCase(tripType)) {
             btnReturn.click();
-            break;
 
-        default:
-            throw new IllegalArgumentException("Invalid Trip Type : " + tripType);
+        } else {
+            throw new IllegalArgumentException("Invalid Trip Type: " + tripType);
         }
     }
-
     
     /**
      * Select Policy
@@ -105,22 +109,18 @@ public class HomePage extends BasePage {
         //webDriverUtility.switchToHomeFrame();
 
         webDriverUtility.selectByVisibleText(policyDropdown, policy);
+       
     }
     
     private void selectTravelType(String travelType) {
 
-       //switchToHomeFrame();
+        // switchToHomeFrame();
 
-        switch (travelType.toLowerCase()) {
+        if ("Business Travel".equalsIgnoreCase(travelType)) {
+            rdbBusiness.click();
 
-        case "business":
-        	rdbBusiness.click();
-            break;
-
-      
-
-        default:
-            throw new IllegalArgumentException("Invalid Travel Type : " + travelType);
+        } else {
+            throw new IllegalArgumentException("Invalid Travel Type: " + travelType);
         }
     }
 
@@ -128,22 +128,23 @@ public class HomePage extends BasePage {
 
        // webDriverUtility.switchToHomeFrame();
 
-        switch (passengerType.toLowerCase()) {
+    	if ("Individual".equalsIgnoreCase(passengerType)) {
+    	    rdoIndividual.click();
 
-        case "individual":
-            rdoIndividual.click();
-            break;
+    	} else if ("Dependent".equalsIgnoreCase(passengerType)) {
+    		
+    		 webDriverUtility.waitForClickable(rdoDependent);
+    	    rdoDependent.click();
+    	    System.out.println("Dependent Selected : " + rdoDependent.isSelected());
+            System.out.println("Individual Selected : " + rdoIndividual.isSelected());
 
-        case "dependent":
-            rdoDependent.click();
-            break;
-        case "Multipassenger":
-        	rdoMultipassenger.click();
 
-        default:
-            throw new IllegalArgumentException("Invalid Passenger Type : " + passengerType);
-        }
-    }
+    	} else if ("Multipassenger".equalsIgnoreCase(passengerType)) {
+    	    rdoMultipassenger.click();
+
+    	} else {
+    	    System.out.println("Invalid Passenger Type: " + passengerType);
+    	}    }
 
     
 
@@ -153,17 +154,23 @@ public class HomePage extends BasePage {
     // Complete Business Flow
     //=================================================
 
-    public FlightResultPage searchFlight(FlightBookingData data) {
-
+    public FlightResultPage searchFlight(FlightBookingData data) throws Throwable {
+    	
+    	
+    	enterTravellerName(data.getTravellerName());
+    	
+    	
+    	
+    	 selectTravelType(data.getTravelType());
+    	 
+    	 selectPassengerType(data.getPassengerType());
+    	
         selectTripType(data.getTripType());
 
-        enterTravellerName(data.getTravellerName());
+       
+          selectPolicy(data.getPolicy());
 
-        selectPolicy(data.getPolicy());
-
-        selectTravelType(data.getTravelClass());
-
-        selectPassengerType(data.getPassengerType());
+        
 
         FlightSearchPage flightSearchPage = new FlightSearchPage(driver);
 

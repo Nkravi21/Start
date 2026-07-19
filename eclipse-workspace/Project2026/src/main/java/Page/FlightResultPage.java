@@ -24,10 +24,10 @@ public class FlightResultPage extends BasePage {
     // WebElements
    
 
-    @FindBy(xpath = "(//span[text()='OMAN AIR'])[2]")
+    @FindBy(xpath = "//li[@class='airline_sepret_row fl ng-scope' and contains(.,'OMAN AIR')]")
     private WebElement airwaysCompany;
 
-    @FindBy(id = "BookedText_01UAP1_F1")
+    @FindBy(id ="BookedText_01UAP1_F1")
     private WebElement bookNowBtn;
 
     
@@ -36,9 +36,9 @@ public class FlightResultPage extends BasePage {
     
     public void bookNow() {
 
-        webDriverUtility.switchToHomeFrame();
+        webDriverUtility.switchToMainFrame();
 
-        webDriverUtility.waitForVisibility(airwaysCompany);
+        //webDriverUtility.waitForVisibility(airwaysCompany);
 
         webDriverUtility.waitForClickable(bookNowBtn);
 

@@ -172,8 +172,8 @@ public final class ExcelUtil {
 
                 row[14].toString(), // LPO
 
-                row[15].toString()  // DestinationPhoneNumber
-
+                row[15].toString() , // DestinationPhoneNumber
+                       row[16].toString()//traveltype
 
         );
 

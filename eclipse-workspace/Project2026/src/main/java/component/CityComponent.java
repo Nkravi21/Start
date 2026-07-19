@@ -32,39 +32,69 @@ public class CityComponent extends BasePage {
 
     // Common Suggestion
     @FindBy(id = "dynaSpan0")
-    private WebElement citySuggestion;
+    private WebElement cityFromSuggestion;
+    
+    @FindBy(xpath="//p[text()='Muscat, Oman - Seeb (MCT)']")
+    private WebElement cityToSuggestion;
+        
 
     //=========================================================
     // Business Methods
     //=========================================================
 
     
-    public void selectCity(String fromCity, String toCity) {
+    public void selectCity(String fromCity) {
 
-        selectCity(txtFromCity, fromCity);
+        selectCity1(txtFromCity, fromCity);
 
-        selectCity(txtToCity, toCity);
+       // selectCity(txtToCity, toCity);
     }
 
-    private void selectCity(WebElement cityTextBox, String city) {
+    private void selectCity1(WebElement txtFromCity, String city) {
 
         webDriverUtility.switchToHomeFrame();
 
-        webDriverUtility.waitForVisibility(cityTextBox);
+        webDriverUtility.waitForVisibility(txtFromCity);
 
-        cityTextBox.clear();
+        txtFromCity.clear();
 
-        cityTextBox.sendKeys(city);
+        txtFromCity.sendKeys(city);
 
-        webDriverUtility.waitForClickable(citySuggestion);
+        webDriverUtility.waitForClickable(cityFromSuggestion);
         
         
        // 
-        if (citySuggestion.isDisplayed()) {
+        if (cityFromSuggestion.isDisplayed()) {
         	
-            citySuggestion.click();
+        	cityFromSuggestion.click();
         } else {
             throw new RuntimeException("City Suggestion not displayed for : " + city);
+        }
+    }
+    public void selectTOCity(String toCity) {
+
+        selectToCity1(txtToCity, toCity);
+    }
+    
+    private void selectToCity1(WebElement txtToCity, String city1) {
+
+        webDriverUtility.switchToHomeFrame();
+
+        webDriverUtility.waitForVisibility(txtToCity);
+
+        txtToCity.clear();
+
+        txtToCity.sendKeys(city1);
+
+        webDriverUtility.waitForClickable(cityToSuggestion);
+        
+        
+       // 
+        if (cityToSuggestion.isDisplayed()) {
+        	
+        	cityToSuggestion.click();
+        } else {
+            throw new RuntimeException("City Suggestion not displayed for : " + city1);
         }
     }
 }

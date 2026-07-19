@@ -1,21 +1,26 @@
 package Test;
 
+import listeners.TestListener;
+
+import org.testng.ITestListener;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import Base.BaseClass;
+
 import modeles.FlightBookingData;
 import page.FlightResultPage;
 import page.HomePage;
 import page.TravellerDetailsPage;
 import utilities.DataProviderUtil;
-
+@Listeners(TestListener.class)
 public class FlightSearchTest extends BaseClass {
 
     @Test(
         dataProvider = "flightData",
         dataProviderClass = DataProviderUtil.class
     )
-    public void verifyFlightSearch(FlightBookingData data) {
+    public void verifyFlightSearch(FlightBookingData data) throws Throwable {
 
         System.out.println("Executing Test Data : " + data);
 

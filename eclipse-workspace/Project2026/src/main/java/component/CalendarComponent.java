@@ -52,6 +52,12 @@ public class CalendarComponent extends BasePage {
     // Previous Month Button
     @FindBy(xpath = "//a[@title='Show the previous month']")
     private WebElement previousMonthBtn;
+    
+//    //particulardeparturedate
+//    @FindBy(xpath="//a[@title='Select Sunday, Jul 26']")
+//    private WebElement departdate;
+//    @FindBy(xpath="//a[@title='Select Thursday, Jul 30']")
+//    private WebElement returndate;
 
     //========================================================
     // Calendar Actions
@@ -61,7 +67,8 @@ public class CalendarComponent extends BasePage {
 
         webDriverUtility.switchToHomeFrame();
         webDriverUtility.waitForClickable(departureDateTxt);
-        departureDateTxt.click();
+       departureDateTxt.click();
+        //departdate.click();
     }
 
     public void openReturnCalendar() {
@@ -69,6 +76,7 @@ public class CalendarComponent extends BasePage {
         webDriverUtility.switchToHomeFrame();
         webDriverUtility.waitForClickable(returnDateTxt);
         returnDateTxt.click();
+      //  returndate.click();
     }
 
     public void clickNextMonth() {
@@ -85,12 +93,26 @@ public class CalendarComponent extends BasePage {
 
     public String getCurrentMonth() {
 
-        return currentMonth.getText().trim();
+        //return currentMonth.getText().trim();
+    	 webDriverUtility.waitForVisibility(currentMonth);
+
+    	    String month = currentMonth.getText().trim();
+
+    	    System.out.println("Current Month = [" + month + "]");
+    	    return month;
     }
 
     public String getNextDisplayedMonth() {
 
-        return nextDisplayedMonth.getText().trim();
+       // return nextDisplayedMonth.getText().trim();
+    	  webDriverUtility.waitForVisibility(nextDisplayedMonth);
+
+    	    String month = nextDisplayedMonth.getText().trim();
+
+    	    System.out.println("Next Month = [" + month + "]");
+
+    	    return month;
+        
     }
 
     //========================================================
@@ -157,13 +179,16 @@ public class CalendarComponent extends BasePage {
      */
     private YearMonth getTargetMonth(String excelDate) {
 
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("dd-MMM-yyyy");
+        //DateTimeFormatter formatter =
+               // DateTimeFormatter.ofPattern("dd-MMM-yyyy");
+    	DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd-MMM-yyyy", Locale.ENGLISH);
 
         LocalDate date = LocalDate.parse(excelDate, formatter);
 
         return YearMonth.from(date);
     }
+    
 
     /**
      * Convert displayed month to YearMonth
@@ -172,10 +197,23 @@ public class CalendarComponent extends BasePage {
      */
     private YearMonth convertToYearMonth(String month) {
 
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH);
+//        DateTimeFormatter formatter =
+//                DateTimeFormatter.ofPattern("DDMM yyyy", Locale.ENGLISH);
+//
+//        return YearMonth.parse(month, formatter);
+    	
+    	
+    	
+    	if(month == null || month.trim().isEmpty()) {
+            throw new RuntimeException("Calendar month is empty.");
+        }
 
-        return YearMonth.parse(month, formatter);
+        System.out.println("Calendar Month = [" + month + "]");
+
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("MMM yyyy", Locale.ENGLISH);
+
+        return YearMonth.parse(month.trim(), formatter);
     }
 
     /**

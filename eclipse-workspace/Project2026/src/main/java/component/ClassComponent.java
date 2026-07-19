@@ -30,7 +30,7 @@ public class ClassComponent extends BasePage {
     //=========================================
 
     public void selectClass(String travelClass) {
-
+    	classDropdown.click();
         webDriverUtility.selectByVisibleText(classDropdown, travelClass);
 
     }

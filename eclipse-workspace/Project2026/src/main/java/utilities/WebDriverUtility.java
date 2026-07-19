@@ -97,6 +97,12 @@ public class WebDriverUtility {
         action.doubleClick(element).perform();
     }
 
+    public void clickdropdown(WebElement element) {
+        action.sendKeys(element);
+    }
+    
+    
+    
     public void rightClick(WebElement element) {
         action.contextClick(element).perform();
     }
@@ -156,7 +162,7 @@ public class WebDriverUtility {
 
         driver.switchTo().frame("login");
         driver.switchTo().frame("main");
-       // driver.switchTo().frame("frm2");
+       driver.switchTo().frame("frm2");
     }
 
     public void switchToMainFrame() {

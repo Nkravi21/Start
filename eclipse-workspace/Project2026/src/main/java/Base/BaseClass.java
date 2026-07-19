@@ -15,16 +15,35 @@ public class BaseClass {
     protected WebDriver driver;
     protected LoginPage loginPage;
 
+//    @BeforeClass
+//    public void setUp() {
+//
+//        driver = DriverFactory.initializeDriver(
+//                ConfigReader.getproperty("browser"));
+//        
+//
+//        driver.manage().window().maximize();
+//        driver.manage().deleteAllCookies();
+//        driver.manage().timeouts()
+//              .implicitlyWait(Duration.ofSeconds(10));
+//
+//        driver.get(ConfigReader.getproperty("url"));
+//
+//        loginPage = new LoginPage(driver);
+//        loginPage.login();
+//    }
+    
     @BeforeClass
     public void setUp() {
 
-        driver = DriverFactory.initializeDriver(
+        DriverFactory.initializeDriver(
                 ConfigReader.getproperty("browser"));
+
+        driver = DriverFactory.getDriver();
 
         driver.manage().window().maximize();
         driver.manage().deleteAllCookies();
-        driver.manage().timeouts()
-              .implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
         driver.get(ConfigReader.getproperty("url"));
 
@@ -36,7 +55,7 @@ public class BaseClass {
     public void tearDown() {
 
         if (driver != null) {
-            driver.quit();
+          //  driver.quit();
         }
     }
 }

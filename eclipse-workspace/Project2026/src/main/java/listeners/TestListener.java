@@ -1,6 +1,7 @@
 package listeners;
 
 import org.testng.ITestContext;
+import com.aventstack.extentreports.ExtentTest;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
@@ -8,7 +9,7 @@ import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.Status;
 
 import reports.ExtentManager;
-
+import reports.ExtentTestManager;
 import utilities.ScreenshotUtils;
 
 public class TestListener implements ITestListener {
@@ -23,8 +24,9 @@ public class TestListener implements ITestListener {
     @Override
     public void onTestStart(ITestResult result) {
 
-        ExtentManager.getExtentReport()
+    	ExtentTest test =   ExtentManager.getExtentReport()
                 .createTest(result.getMethod().getMethodName());
+        ExtentTestManager.setTest(test);
 
     }
 
@@ -34,12 +36,20 @@ public class TestListener implements ITestListener {
         String path =
                 ScreenshotUtils.captureScreenshot(result.getName());
 
-        ExtentManager.getExtentReport()
-                .createTest(result.getMethod().getMethodName())
-                .log(Status.PASS, "Test Passed",
-                        MediaEntityBuilder
-                                .createScreenCaptureFromPath(path)
-                                .build());
+//        ExtentManager.getExtentReport()
+//                .createTest(result.getMethod().getMethodName())
+//                .log(Status.PASS, "Test Passed",
+//                        MediaEntityBuilder
+//                                .createScreenCaptureFromPath(path)
+//                                .build());
+        
+        
+        ExtentTestManager.getTest()
+        .pass("Test Passed",
+                MediaEntityBuilder
+                .createScreenCaptureFromPath(path)
+                .build());
+        
 
     }
 
@@ -48,29 +58,41 @@ public class TestListener implements ITestListener {
 
         String path =
                 ScreenshotUtils.captureScreenshot(result.getName());
+//
+//        ExtentManager.getExtentReport()
+//                .createTest(result.getMethod().getMethodName())
+//                .fail(result.getThrowable(),
+//                        MediaEntityBuilder
+//                                .createScreenCaptureFromPath(path)
+//                                .build());
+    	
 
-        ExtentManager.getExtentReport()
-                .createTest(result.getMethod().getMethodName())
-                .fail(result.getThrowable(),
-                        MediaEntityBuilder
-                                .createScreenCaptureFromPath(path)
-                                .build());
-
+    	    ExtentTestManager.getTest()
+    	            .fail(result.getThrowable(),
+    	                    MediaEntityBuilder
+    	                    .createScreenCaptureFromPath(path)
+    	                    .build());
     }
 
     @Override
     public void onTestSkipped(ITestResult result) {
 
         String path =
-                ScreenshotUtils.captureScreenshot(result.getName());
+               ScreenshotUtils.captureScreenshot(result.getName());
+//
+//        ExtentManager.getExtentReport()
+//                .createTest(result.getMethod().getMethodName())
+//                .skip("Test Skipped",
+//                        MediaEntityBuilder
+//                                .createScreenCaptureFromPath(path)
+//                                .build());
 
-        ExtentManager.getExtentReport()
-                .createTest(result.getMethod().getMethodName())
-                .skip("Test Skipped",
-                        MediaEntityBuilder
-                                .createScreenCaptureFromPath(path)
-                                .build());
-
+    	 ExtentTestManager.getTest()
+         .skip("Test Skipped",
+                 MediaEntityBuilder
+                 .createScreenCaptureFromPath(path)
+                 .build());
+    	
     }
 
     @Override

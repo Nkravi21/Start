@@ -45,8 +45,11 @@ public class FlightSearchPage extends BasePage {
     // WebElements
     //=========================================================
 
-    @FindBy(id = "btnSearch")
+    @FindBy(name = "btnSearchFlight")
     private WebElement searchFlightButton;
+    
+    @FindBy(id="ctl00_contentMain_chkTerms")
+    private WebElement termscondition;
 
 
 
@@ -54,15 +57,17 @@ public class FlightSearchPage extends BasePage {
     // Business Method
     //=========================================================
 
-    public FlightResultPage searchFlight(FlightBookingData data) {
+    public FlightResultPage searchFlight(FlightBookingData data) throws Throwable {
 
-
-        // Select From and To City
-        cityComponent.selectCity(
-                data.getFromCity(),
-                data.getToCity()
-        );
-
+//
+//        // Select From and To City
+//        cityComponent.selectCity(
+//                data.getFromCity(),
+//                data.getToCity()
+//        );
+    	cityComponent.selectCity(data.getFromCity());
+    	
+    	cityComponent.selectTOCity(data.getToCity());
 
         // Select Departure Date
         calendarComponent.selectDepartureDate(
@@ -81,11 +86,14 @@ public class FlightSearchPage extends BasePage {
 
 
         // Select Traveller Details
-        travellerComponent.selectTravellers(
-                data.getAdults(),
-                data.getChildren(),
-                data.getInfants()
-        );
+//        travellerComponent.selectTravellers(
+//                data.getAdults(),
+//                data.getChildren(),
+//                data.getInfants()
+//        );
+        
+        travellerComponent.selectPassengers(data);
+
 
 
         // Select Class

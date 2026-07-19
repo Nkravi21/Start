@@ -4,6 +4,7 @@ public class FlightBookingData {
 
 
     private final String travellerName;
+    
     private final String tripType;
     private final String passengerType;
     private final String fromCity;
@@ -18,11 +19,13 @@ public class FlightBookingData {
     private final String policy;
     private final String lpo;
     private final String destinationPhoneNumber;
+    private final String traveltype;
 
 
 
     public FlightBookingData(
             String travellerName,
+            
             String tripType,
             String passengerType,
             String fromCity,
@@ -36,10 +39,13 @@ public class FlightBookingData {
             String supplier,
             String policy,
             String lpo,
-            String destinationPhoneNumber) {
+            String destinationPhoneNumber,
+            String travelType
+            ) {
 
 
         this.travellerName = travellerName;
+       
         this.tripType = tripType;
         this.passengerType = passengerType;
         this.fromCity = fromCity;
@@ -54,6 +60,7 @@ public class FlightBookingData {
         this.policy = policy;
         this.lpo = lpo;
         this.destinationPhoneNumber = destinationPhoneNumber;
+        this.traveltype=travelType;
 
     }
 
@@ -132,7 +139,10 @@ public class FlightBookingData {
     public String getDestinationPhoneNumber() {
         return destinationPhoneNumber;
     }
-
+    public String getTravelType() {
+    	return traveltype;
+    	
+    }
 
 
     @Override

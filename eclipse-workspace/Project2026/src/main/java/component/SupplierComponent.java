@@ -23,38 +23,74 @@ public class SupplierComponent extends BasePage {
     //=========================================================
 
     // Select All Checkbox
-    @FindBy(id = "chkSelectAll")     // Replace with actual locator
+    @FindBy(name = "chkAllSuppliers")     // Replace with actual locator
     private WebElement selectAllCheckBox;
 
     // SABRE
-    @FindBy(xpath = "(//label[normalize-space()='SABRE(11GC Cert)'])[1]")
-    private WebElement sabreCheckBox;
+    @FindBy(xpath="(//input[@supplierid='13'])[1]")
+    private WebElement sabreh11Gc;
+    
 
     // Galileo
-    @FindBy(xpath = "(//label[normalize-space()='Galileo(N0R Test)'])[1]")
+    @FindBy(xpath = "(//input[@supplierid='15'])[1]")
     private WebElement galileoCheckBox;
 
-    //=========================================================
+    @FindBy(xpath="//input[@supplierid='6']")
+    private WebElement Airarabiacheckbox;
+    
+    @FindBy(xpath="//input[@supplierid='9']")
+    private WebElement AiriIndiacheckbox;
+    
+    
+    @FindBy(xpath="//input[@supplierid='18']")
+    private WebElement flyNas;
+    
+    @FindBy(xpath="//input[@supplierid='2']")
+    private WebElement FlyDubai;
+    
+   
+    @FindBy(xpath="(//input[@supplierid='8'])[1]")
+    private WebElement Indigio;
+    
+    @FindBy(xpath="//input[@supplierid='2000']")
+    private WebElement NDC;
+    
+    @FindBy(xpath="(//input[@supplierid='2006'])[1]")
+    private WebElement Sabre13C;
+    
+   
+    @FindBy(xpath="(//input[@supplierid='2005'])[1]")
+    private WebElement sabre7c;
+    
+    
+    @FindBy(xpath="(//input[@supplierid='2005'])[1]")
+    private WebElement sabrehG5c;
+    
+    
+    
+    
+    @FindBy(xpath="(//input[@supplierid='7'])[1]")
+    private WebElement spicejet;
     // Business Method
-    //=========================================================
+    
 
-    public void selectSupplier(String supplier) {
+    public void selectSupplier(String supplier) throws Throwable {
+//    	
 
-        if (!selectAllCheckBox.isSelected()) {
+        if (selectAllCheckBox.isSelected()) {
             webDriverUtility.click(selectAllCheckBox);
+           
         }
 
-        switch (supplier.toUpperCase()) {
-
-        case "SABRE":
-            webDriverUtility.click(sabreCheckBox);
-            break;
-
-        case "GALILEO":
+//        if (supplier.equalsIgnoreCase("SABRE")) {
+        if (supplier.toUpperCase().contains("SABRE")) {
+            webDriverUtility.click(sabreh11Gc);
+            
+//        } else if (supplier.equalsIgnoreCase("Galileo")) {
+        } else if (supplier.toUpperCase().contains("GALILEO")) {
             webDriverUtility.click(galileoCheckBox);
-            break;
-
-        default:
+           
+        } else {
             throw new IllegalArgumentException("Invalid Supplier : " + supplier);
         }
     }
